@@ -109,7 +109,7 @@ The default configuration pairs built-in navigation with semantic aliases (`@acc
 | `alt-/` / `alt-shift-/` | Cycle next or previous preview layout | [Preview](/preview#preview-layouts-and-cycling) |
 | `shift-pageup` / `shift-pagedown` | Scroll preview half a page up or down | [Preview](/preview#scrolling-sticky-headers-and-jumping) |
 | `ctrl-j` | Jump between end, top, and previous preview position | [Preview](/preview#scrolling-sticky-headers-and-jumping) |
-| `ctrl-l` | Open preview output in fullscreen pager (`ShowPreview`) | [Pager](/pager) |
+| `ctrl-p` / `ctrl-l` | Open preview output in fullscreen pager (`ShowPreview`) | [Pager](/pager) |
 
 **Commands and help**
 

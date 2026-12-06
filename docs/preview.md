@@ -87,7 +87,7 @@ Beyond the commands configured in `[[preview.layout]]`, several actions let you 
 - **`Preview(cmd)`**: Replaces the active preview command template with `cmd` and opens the preview pane; triggering `Preview(cmd)` again with the same template toggles the preview closed.
 - **`RunPreview(cmd)`**: Runs a one-off command and displays its output in the preview pane until the selection moves or `SetPreview` restores the layout command. Calling bare `RunPreview` with no argument (default `ctrl-shift-l`) executes the current preview command in the foreground terminal and returns to the picker.
 - **`Help` (`alt-h`) and `@help` (`F1`)**: `Help` toggles a live keybinding summary inside the preview pane. `@help` pages the active preset's `README.md` (or leading `#` comment header) followed by the resolved keybindings fullscreen in the pager.
-- **`ShowPreview([cmd])` (`ctrl-l`, `F11`)**: Streams the current preview command (or `cmd` when given) into the fullscreen interactive pager without polluting redirected `stdout`, and resumes the picker when you exit the pager with `q`. See [Pager](/pager) for `pager.toml` options, external pager fallback (`MM_PAGER` -> `$PAGER` -> `less` -> `more`), and pager keybindings.
+- **`ShowPreview([cmd])` (`ctrl-p`, `ctrl-l`, `F11`)**: Streams the current preview command (or `cmd` when given) into the fullscreen interactive pager without polluting redirected `stdout`, and resumes the picker when you exit the pager with `q`. See [Pager](/pager) for `pager.toml` options, external pager fallback (`MM_PAGER` -> `$PAGER` -> `less` -> `more`), and pager keybindings.
 
 ## Image previews
 
