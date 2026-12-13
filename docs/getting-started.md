@@ -115,7 +115,7 @@ The default configuration pairs built-in navigation with semantic aliases (`@acc
 
 | Keys | Action | Section |
 | --- | --- | --- |
-| `ctrl-o` / `alt-o` | Open in `$EDITOR` (`@open`) or replace `mm` (`@open_2`) | [Execute](/execute) |
+| `ctrl-o` / `alt-o` | Open in `$EDITOR` (`@open`) or replace `mm` (`@open (2)`) | [Execute](/execute) |
 | `ctrl-r` | Reload input command (`@reload`) | [Input and data sources](/input-and-data#reloading-and-multiple-commands) |
 | `alt-[` / `alt-]` | Previous or next command / preset (`@prev` / `@next`) | [Using presets](/using-presets#in-picker-help-and-navigation) |
 | `ctrl-y` / `alt-p` | Copy to clipboard (`@copy`) or print to stdout (`@print`) | [Binds](/binds) |
