@@ -16,7 +16,7 @@ export default defineConfig({
 	head: [
 		["link", { rel: "icon", type: "image/svg+xml", href: "/matchmaker-docs/favicon.svg" }],
 		["link", { rel: "alternate icon", type: "image/png", href: "/matchmaker-docs/favicon.png" }],
-		["meta", { name: "theme-color", content: "#08090a" }],
+		["meta", { name: "theme-color", content: "#101113" }],
 		["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
 		[
 			"link",
@@ -75,6 +75,7 @@ export default defineConfig({
 				items: [
 					{ text: "Using the library", link: "/library" },
 					{ text: "Library actions", link: "/library-actions" },
+					{ text: "Lua", link: "/lua" },
 					{ text: "Examples", link: "/examples" },
 					{ text: "Benchmarks", link: "/benchmarks" },
 				],

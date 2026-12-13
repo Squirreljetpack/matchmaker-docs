@@ -41,36 +41,36 @@
 }
 
 html.dark {
-  /* Dark mode (Linear #08090a surfaces, logo-blue highlight, #e4eaf1 foreground) */
-  --vp-c-bg: #08090a;
-  --vp-c-bg-alt: #0e0f11;
-  --vp-c-bg-elv: #111215;
-  --vp-c-bg-soft: #16181d;
-  --vp-c-border: rgba(255, 255, 255, 0.08);
-  --vp-c-divider: rgba(255, 255, 255, 0.07);
-  --vp-c-gutter: rgba(255, 255, 255, 0.04);
+  /* Dark mode (Matte charcoal-black surfaces, logo-blue highlight, #e4eaf1 foreground) */
+  --vp-c-bg: #101113;
+  --vp-c-bg-alt: #0b0c0e;
+  --vp-c-bg-elv: #151619;
+  --vp-c-bg-soft: #191a1e;
+  --vp-c-border: #222429;
+  --vp-c-divider: #1c1e22;
+  --vp-c-gutter: #15171a;
   --vp-c-text-1: #e4eaf1;
   --vp-c-text-2: #9aa6b3;
-  --vp-c-text-3: #5f6b78;
+  --vp-c-text-3: #646e7a;
   --vp-c-brand-1: #589ed5;
   --vp-c-brand-2: #6bb4de;
   --vp-c-brand-3: #3a7bac;
   --vp-c-brand-soft: rgba(88, 158, 213, 0.13);
 
-  --vp-c-mute: #121316;
-  --vp-c-mute-hover: #181a1f;
-  --vp-c-default-soft: rgba(255, 255, 255, 0.04);
+  --vp-c-mute: #16171b;
+  --vp-c-mute-hover: #1d1f24;
+  --vp-c-default-soft: rgba(255, 255, 255, 0.045);
 
-  --vp-code-block-bg: #0d0e11;
+  --vp-code-block-bg: #0b0c0e;
   --vp-code-line-highlight-color: rgba(88, 158, 213, 0.14);
 
-  /* Linear custom tokens */
-  --linear-card-bg: #0f1012;
-  --linear-card-border: rgba(255, 255, 255, 0.07);
-  --linear-card-hover-border: rgba(255, 255, 255, 0.16);
-  --linear-card-hover-bg: #141519;
-  --linear-chip-bg: rgba(255, 255, 255, 0.05);
-  --linear-chip-border: rgba(255, 255, 255, 0.08);
+  /* Card & chip tokens */
+  --linear-card-bg: #151619;
+  --linear-card-border: #222429;
+  --linear-card-hover-border: #32353d;
+  --linear-card-hover-bg: #191a1e;
+  --linear-chip-bg: #16171b;
+  --linear-chip-border: #222429;
 }
 
 /* --- Base Body & Typography ---------------------------------------------- */
@@ -94,15 +94,16 @@ body {
   border-bottom: 1px solid var(--vp-c-divider) !important;
 }
 
-@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
-  .VPNavBar {
-    background-color: rgba(8, 9, 10, 0.8) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-  html:not(.dark) .VPNavBar {
-    background-color: rgba(234, 238, 242, 0.88) !important;
-  }
+.VPNavBar .content-body {
+  background-color: transparent !important;
+}
+
+.VPNavBarTitle.has-sidebar .title {
+  border-bottom-color: transparent !important;
+}
+
+.VPNavBar .divider {
+  display: none;
 }
 
 .VPNavBarTitle .title {
@@ -157,7 +158,7 @@ body {
   background: var(--vp-c-bg-elv) !important;
   border: 1px solid var(--vp-c-border) !important;
   border-radius: 10px !important;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
 }
 
 /* --- Sidebar ------------------------------------------------------------- */
@@ -165,6 +166,10 @@ body {
 .VPSidebar {
   background-color: var(--vp-c-bg) !important;
   border-right: 1px solid var(--vp-c-divider) !important;
+}
+
+.VPSidebar .curtain {
+  background-color: var(--vp-c-bg) !important;
 }
 
 .VPSidebarItem.level-0 > .item .text {
@@ -400,7 +405,11 @@ kbd:not(.DocSearch-Button-Key),
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg-elv);
   margin: 20px 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 16px rgba(18, 23, 34, 0.12);
+}
+
+html.dark .vp-doc img {
+  box-shadow: none;
 }
 
 /* --- Custom Admonitions / Callouts --------------------------------------- */
@@ -543,7 +552,7 @@ html.dark .vp-doc .custom-block.danger .custom-block-title {
   text-transform: uppercase;
   color: var(--vp-c-brand-2);
   background: var(--vp-c-brand-soft);
-  border: 1px solid rgba(94, 106, 210, 0.25);
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 25%, transparent);
   border-radius: 20px;
   padding: 3px 10px;
   margin-bottom: 14px;
@@ -617,10 +626,6 @@ html.dark .vp-doc .custom-block.danger .custom-block-title {
   display: flex;
   flex-direction: column;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-}
-
-html.dark .linear-section-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .linear-section-card:hover {

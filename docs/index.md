@@ -163,6 +163,12 @@
         </a>
       </li>
       <li class="linear-link-item">
+        <a href="./lua">
+          <span>Lua</span>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+      <li class="linear-link-item">
         <a href="./examples">
           <span>Examples</span>
           <span class="arrow">→</span>
