@@ -153,10 +153,9 @@ BRANCH = { value = "git branch --show-current", exec = true }
 #### Backend
 
 - `backend`: `nucleo` (default) or `frizbee`.
+- `case_matching`: `"smart"` (default), `"ignore"`, or `"respect"`. `smart` ignores case unless the query contains uppercase; `ignore` always ignores case; `respect` always requires matching case.
 - With the default `nucleo` backend:
-  - `normalize`: (bool) Normalize characters (e.g. match 'e' with 'é').
-  - `ignore_case`: (bool) Case-insensitive matching.
-  - `smart_case`: (bool, default `true`) Uppercase query characters force case-sensitive matching. Disable while `ignore_case` is enabled to always match case-insensitively.
+  - `normalize`: (bool, default `true`) Normalize characters (e.g. match 'e' with 'é').
   - `prefer_prefix`: (bool) Prioritize matches that start with the query.
   - `match_paths`: (bool) Path-aware matching.
 - With `backend = "frizbee"` (typo-tolerant matching):
