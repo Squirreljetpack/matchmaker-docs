@@ -78,7 +78,7 @@ By default, rows are ranked by fuzzy match score, with ties broken by arrival or
 | --- | --- | --- |
 | `Sort([n])` | `alt-s` | Ascending lexicographic sort on the active column (or 0-based displayed column `n`), or toggle off |
 | `SortNumeric([n])` | `alt-n` | Ascending numeric sort (integers and decimals before text) on the active or `n`-th displayed column, or toggle off |
-| `SortReverse([bool])` | `alt-r` | Direction toggle (or explicit set) for base item order and active column sorts |
+| `SortReverse([bool])` | `alt-r` | Reverse the sort order (no effect at stability 0); omitted toggles |
 | `SortThreshold([n])` | *(unbound)* | Matcher score-stability threshold set to `n` (omitted restores maximum stability) |
 
 - **Toggling column sorts**: Triggering `Sort` or `SortNumeric` overrides score ranking (`SortThreshold` is raised to maximum stability) and orders all matched rows by the target column. Pressing the same sort key again on the same column turns the column sort off and restores the configured `matcher.sort.threshold`.
