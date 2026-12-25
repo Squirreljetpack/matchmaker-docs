@@ -125,7 +125,7 @@ Bind keys to semantic aliases (`@name`) and attach command payloads to the alias
     "ExecuteOrConfirm(zellij kill-session {+session})",
     "Reload",
 ]
-"@next" = "BecomeSilent(mm -o zellij/current)"
+"@next" = "BecomeSilent(mm -o zellij/pane)"
 ```
 
 - **Reusing default aliases** — Override `@accept` when `enter` should run a workflow action; keep `"@return" = "Accept"` (bound to `alt-enter` by default) so you can still print the selected row to standard output. Reuse `@open`, `@rm`, `@copy`, and `@reload` where they fit.

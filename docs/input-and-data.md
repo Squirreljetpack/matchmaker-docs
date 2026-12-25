@@ -77,7 +77,7 @@ additional_commands = [
 ]
 ```
 
-Each reload clears active multi-selections, kills the previous populating process (unless `start.save_orphans = true`), emits the `Reloaded` lifecycle event, and exports `MM_INDEX` with the 0-based index of the active command in `additional_commands`. Setting `_MM_INDEX` in the environment before launching `mm` selects which entry in `additional_commands` runs first.
+Each reload clears active multi-selections, kills the previous populating process (unless `start.save_orphans = true`), emits the `Reloaded` lifecycle event, and exports `MM_INDEX` with the 0-based index of the active command in `additional_commands`. The active index is also kept as an automatic `#<index>` mode tag (`#0`, `#1`, …) for [mode-gated binds](/binds#modes). Setting `_MM_INDEX` in the environment before launching `mm` selects which entry in `additional_commands` runs first.
 
 ## Splitting rows into columns
 

@@ -25,9 +25,9 @@ Optional Cargo features on `matchmaker-lib`:
 | --- | --- |
 | `bracketed-paste` | Bracketed paste events and `PickOptions::paste_handler` |
 | `partial` | Partial configuration structs via `matchmaker-partial` |
-| `image` | PNG and JPEG previews via the `<MM_IMAGE>` preview header |
+| `image` | PNG, JPEG, WebP and GIF previews via the `<MM_IMAGE>` preview header |
 | `image-svg` | `resvg`-backed SVG rasterization for `image` |
-| `image-all` | `image`, `image-svg`, and GIF, BMP, ICO, TIFF, and WebP codecs |
+| `image-all` | `image`, `image-svg`, and BMP, ICO and TIFF codecs |
 
 ## Core pipeline
 

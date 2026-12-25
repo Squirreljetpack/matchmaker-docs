@@ -160,15 +160,17 @@ of the window, and without either, images are drawn with half blocks.
 
 Some terminals and multiplexers leave the queries unanswered — a tmux pane, for
 instance — so a supported protocol may not be detected. Setting `protocol` to
-`kitty`, `sixel` or `iterm2` forces it.
+`kitty`, `sixel` or `iterm2` forces it. Inside Zellij, kitty is not detected
+because Zellij rejects the Unicode placeholders matchmaker draws with; auto
+uses sixel when the terminal supports it, otherwise half blocks.
 
 ---
 
 ## Formats
 
-PNG and JPEG always work, and SVG too in builds with the `image-svg` feature
-(the standard binary). SVG is rasterized on the way in, without fonts, so text
-in an SVG may be missing. GIF, BMP, ICO, TIFF and WebP are available with the
+PNG, JPEG, WebP and GIF always work, and SVG too in builds with the `image-svg`
+feature (the standard binary). SVG is rasterized on the way in, without fonts,
+so text in an SVG may be missing. BMP, ICO and TIFF are available with the
 `image-all` feature:
 
 ```sh
