@@ -128,21 +128,20 @@ Run `mm --test-keys` to inspect how your terminal reports key combinations, and 
 
 ## Configuration
 
-`mm` loads its base configuration file from the first matching location:
+`mm` loads its base configuration file from the first matching location (inspect with `mm config paths`):
 
-- The path passed to `--config <PATH>`
 - `$MATCHMAKER_CONFIG_DIR/config.toml` (when `$MATCHMAKER_CONFIG_DIR` is set and the directory exists)
 - `~/.config/matchmaker/config.toml` (when `~/.config/matchmaker` exists)
 - `{PLATFORM_CONFIG_DIR}/matchmaker/config.toml` (such as `~/.config/matchmaker/config.toml` on Linux, `~/Library/Application Support/matchmaker/config.toml` on macOS, or `%APPDATA%\matchmaker\config.toml` on Windows)
 
-Run `mm --dump-config` in an interactive terminal to write the commented default `config.toml` to disk if it does not already exist. When standard output is piped, `--dump-config` prints the active, merged configuration (including any `-o` preset or CLI overrides) to standard output instead:
+Run `mm config dump` in an interactive terminal to write the commented default `config.toml` and `pager.toml` to disk if they do not already exist. When standard output is piped, `mm config dump` prints the resolved `config.toml` to standard output instead:
 
 ```shell
-# Write the default config.toml to disk
-mm --dump-config
+# Write the default config.toml and pager.toml to disk
+mm config dump
 
 # Inspect the resolved configuration on stdout
-mm --dump-config | cat
+mm config dump | cat
 ```
 
 Any setting in `config.toml` can also be overridden on the command line using `path=value` or `path value` pairs and short section aliases:

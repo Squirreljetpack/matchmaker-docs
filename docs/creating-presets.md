@@ -157,11 +157,11 @@ See [AUTHORING_README.md](https://github.com/Squirreljetpack/matchmaker/blob/mai
 
 ## Testing and debugging presets
 
-Validate configuration merging and exercise your preset non-interactively with `--dump-config` and `--list`:
+Validate configuration and exercise your preset non-interactively with `mm config check` and `--list`:
 
 ```shell
-# Verify the merged TOML configuration
-mm -o path/to/preset.toml --dump-config | cat
+# Validate base config.toml and pager.toml
+mm config check
 
 # Run start.command and inspect raw output rows
 mm -o path/to/preset.toml --list
