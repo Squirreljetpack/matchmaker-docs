@@ -76,7 +76,6 @@ Pager settings and markdown styling live in `pager.toml` in matchmaker's configu
 | `wrap`                    | bool              | `false`                                 | Enable line wrapping                                                                                                   |
 | `mouse_horizontal_scroll` | bool              | `false`                                 | Enable horizontal mouse wheel scrolling                                                                                |
 | `smart_case`              | bool              | `true`                                  | Case-sensitive search unless the query has uppercase                                                                   |
-| `smart_changes`           | bool              | `false`                                 | Append `--style=+changes` or `--style=-changes` based on git status                                                    |
 | `copy_on_select`          | bool              | `false`                                 | Copy the mouse selection on release                                                                                    |
 | `display_directory`       | list of strings   | unset                                   | Command argv run for directory paths (directory path appended); unset renders a built-in two-level tree; `[]` disables |
 | `image_protocol`          | string            | `"auto"`                                | Graphics protocol for standalone `mm pager` / `mm image` (`auto`, `halfblocks`, `sixel`, `kitty`, `iterm2`, `none`)    |
