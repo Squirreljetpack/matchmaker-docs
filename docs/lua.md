@@ -139,6 +139,8 @@ When Matchmaker runs an inline `#!lua` snippet or a `@file.lua` script (see [Exe
 | `os.exit([status])` | function | Always | Chunk exit (`true`/`nil` → `0`, `false` → `1`, integer `n` → `n`) without exiting `mm` |
 | `inject(line)` | function | `start.command`, `Reload*`, `--list` | Row ingestion into the picker instead of stdout |
 | `toast(msg)` | function | `Execute*` (except `Become*`), `Transform*`, `Copy*` | Queued `Toast` action (`prefix:message` status template) |
+| `toast_pin(msg)` | function | `Execute*` (except `Become*`), `Transform*`, `Copy*` | Queued `ToastPin` action (pinned `prefix:message`, survives navigation) |
+| `clear_toast([prefix])` | function | `Execute*` (except `Become*`), `Transform*`, `Copy*` | Queued `ClearToast` action (clears all toasts, or only matching `prefix`) |
 | `send_action(spec)` | function | `Execute*` (except `Become*`), `Transform*`, `Copy*` | Immediate dispatch of a single bind action spec |
 
 In `Copy*` runs, a toast emitted via `toast(msg)` is superseded by the `Copied!` status message. Calling `send_action(spec)` dispatches immediately, so the action still runs if the script later exits with `os.exit` or raises an error.

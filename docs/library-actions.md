@@ -12,7 +12,7 @@ When embedding `matchmaker-lib`, keep two distinctions in mind:
 - **CLI-only actions live in `MMAction`**: Actions documented in [Binds](/binds) that are not in the tables below belong to `matchmaker-cli` rather than `Action<A>`:
   - **Runtime rebinding and modes**: `Bind`, `Unbind`, `PushBind`, `PopBind`, `SetMode`, `PushMode`, `PopMode`. In `matchmaker-lib`, send a `matchmaker::message::BindDirective` through `event_loop.bind_controller()`.
   - **Sorting and filtering**: `Filtering`, `Sort`, `SortNumeric`, `SortReverse`, `SortThreshold`. In `matchmaker-lib`, call `state.picker_ui.set_filtering(...)` or `state.picker_ui.worker.set_stability(...)` from an `ext_handler`.
-  - **UI text and toasts**: `SetHeader`, `PushHeader`, `SetFooter`, `PushFooter`, `SetPrompt`, `SetStyledPrompt`, `SetStatus`, `SetStyledStatus`, `Toast`, `ToastJoin`, `ClearToast`. In `matchmaker-lib`, mutate `state.picker_ui.header`, `state.footer_ui`, `state.picker_ui.query`, `state.picker_ui.status`, or `matchmaker::ui::toast` inside an `ext_handler`.
+  - **UI text and toasts**: `SetHeader`, `PushHeader`, `SetFooter`, `PushFooter`, `SetPrompt`, `SetStyledPrompt`, `SetStatus`, `SetStyledStatus`, `Toast`, `ToastPin`, `ToastJoin`, `ClearToast`. In `matchmaker-lib`, mutate `state.picker_ui.header`, `state.footer_ui`, `state.picker_ui.query`, `state.picker_ui.status`, or `matchmaker::ui::toast` inside an `ext_handler`.
   - **CLI execution and preview helpers**: `ExecuteOrConfirm`, `ExecuteAndQuit`, `BecomeOrConfirm`, `BecomeOrResume`, `Copy`, `CopyAsync`, `RunPreview`, `ShowPreview`, `ReloadNext`, `ReloadPrev`, `Transform`, `TransformConfig`, `HistoryUp`, `HistoryDown`, `PresetHelp`.
 
 ## Built-in `Action<A>` variants

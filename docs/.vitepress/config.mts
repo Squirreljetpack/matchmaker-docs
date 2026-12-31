@@ -16,7 +16,7 @@ export default defineConfig({
 	head: [
 		["link", { rel: "icon", type: "image/svg+xml", href: "/matchmaker-docs/favicon.svg" }],
 		["link", { rel: "alternate icon", type: "image/png", href: "/matchmaker-docs/favicon.png" }],
-		["meta", { name: "theme-color", content: "#101113" }],
+		["meta", { name: "theme-color", content: "#14171b" }],
 		["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
 		[
 			"link",

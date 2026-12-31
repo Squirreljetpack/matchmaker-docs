@@ -269,6 +269,8 @@ let options = PickOptions::<_, _, NullActionExt>::new()
     .binds(bindmap!(key!(ctrl-o) => Action::Overlay(0)));
 ```
 
+`PickerOverlay::new` accepts a `ResultsConfig` or an `OverlayResultsConfig`, a simplified form for single-column pick lists (`style`, `current_style`, `match_style`, `scroll_wrap`, `right_align_last`, `column_spacing`) that styles every column like the active one and highlights the selected row across its full width. `OverlayResultsConfig::from(&results)` seeds it from the host picker so overlays follow its theme.
+
 For custom widgets, implement `matchmaker::ui::Overlay<Act, T, D>` (`on_enable`, `on_disable`, `handle_input`, `handle_action`, `draw`, and `area`). Returning `OverlayEffect::Disable` from `handle_input` or `handle_action` closes the active overlay.
 
 ### Non-interactive matching

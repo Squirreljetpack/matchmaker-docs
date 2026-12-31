@@ -41,36 +41,36 @@
 }
 
 html.dark {
-  /* Dark mode (Matte charcoal-black surfaces, logo-blue highlight, #e4eaf1 foreground) */
-  --vp-c-bg: #101113;
-  --vp-c-bg-alt: #0b0c0e;
-  --vp-c-bg-elv: #151619;
-  --vp-c-bg-soft: #191a1e;
-  --vp-c-border: #222429;
-  --vp-c-divider: #1c1e22;
-  --vp-c-gutter: #15171a;
-  --vp-c-text-1: #e4eaf1;
-  --vp-c-text-2: #9aa6b3;
-  --vp-c-text-3: #646e7a;
-  --vp-c-brand-1: #589ed5;
-  --vp-c-brand-2: #6bb4de;
-  --vp-c-brand-3: #3a7bac;
-  --vp-c-brand-soft: rgba(88, 158, 213, 0.13);
+  /* Dark mode (Brushed titanium cleanroom — neutral-cool graphite & tactile depth) */
+  --vp-c-bg: #171a1e;
+  --vp-c-bg-alt: #14171b;
+  --vp-c-bg-elv: #1d2127;
+  --vp-c-bg-soft: #23272e;
+  --vp-c-border: rgba(232, 236, 240, 0.12);
+  --vp-c-divider: rgba(232, 236, 240, 0.075);
+  --vp-c-gutter: rgba(232, 236, 240, 0.045);
+  --vp-c-text-1: #eff2f5;
+  --vp-c-text-2: #a5adb7;
+  --vp-c-text-3: #717a85;
+  --vp-c-brand-1: #62a8d8;
+  --vp-c-brand-2: #7ec0ec;
+  --vp-c-brand-3: #4283b2;
+  --vp-c-brand-soft: rgba(98, 168, 216, 0.11);
 
-  --vp-c-mute: #16171b;
-  --vp-c-mute-hover: #1d1f24;
-  --vp-c-default-soft: rgba(255, 255, 255, 0.045);
+  --vp-c-mute: #1c2025;
+  --vp-c-mute-hover: #252a31;
+  --vp-c-default-soft: rgba(232, 236, 240, 0.055);
 
-  --vp-code-block-bg: #0b0c0e;
-  --vp-code-line-highlight-color: rgba(88, 158, 213, 0.14);
+  --vp-code-block-bg: #111316;
+  --vp-code-line-highlight-color: rgba(98, 168, 216, 0.12);
 
   /* Card & chip tokens */
-  --linear-card-bg: #151619;
-  --linear-card-border: #222429;
-  --linear-card-hover-border: #32353d;
-  --linear-card-hover-bg: #191a1e;
-  --linear-chip-bg: #16171b;
-  --linear-chip-border: #222429;
+  --linear-card-bg: #1d2127;
+  --linear-card-border: rgba(232, 236, 240, 0.11);
+  --linear-card-hover-border: rgba(232, 236, 240, 0.26);
+  --linear-card-hover-bg: #22272e;
+  --linear-chip-bg: #1d2127;
+  --linear-chip-border: rgba(232, 236, 240, 0.11);
 }
 
 /* --- Base Body & Typography ---------------------------------------------- */
@@ -87,11 +87,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.dark body {
+  background-image:
+    radial-gradient(
+      ellipse 80% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.012) 0%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.045) 3px,
+      rgba(0, 0, 0, 0.045) 4px
+    );
+  background-attachment: fixed;
+}
+
 /* --- Nav Bar ------------------------------------------------------------- */
 
 .VPNavBar {
   background-color: var(--vp-c-bg) !important;
   border-bottom: 1px solid var(--vp-c-divider) !important;
+}
+
+html.dark .VPNavBar {
+  background-color: rgba(20, 23, 27, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
 }
 
 .VPNavBar .content-body {
@@ -165,11 +189,25 @@ body {
 
 .VPSidebar {
   background-color: var(--vp-c-bg) !important;
-  border-right: 1px solid var(--vp-c-divider) !important;
+  border-right: 1px solid var(--vp-c-gutter) !important;
+}
+
+.VPSidebar .group + .group {
+  border-top: none !important;
+  padding-top: 6px !important;
 }
 
 .VPSidebar .curtain {
   background-color: var(--vp-c-bg) !important;
+}
+
+html.dark .VPSidebar,
+html.dark .VPSidebar .curtain {
+  background-color: #14171b !important;
+}
+
+html.dark .VPSidebar {
+  border-right: none !important;
 }
 
 .VPSidebarItem.level-0 > .item .text {
@@ -393,6 +431,19 @@ kbd:not(.DocSearch-Button-Key),
   background: var(--vp-c-default-soft);
 }
 
+html.dark .vp-doc table {
+  background-color: #131518;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+html.dark .vp-doc th {
+  background: #181b1f;
+}
+
+html.dark .vp-doc tr:nth-child(2n) {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
 .vp-doc td:first-child strong,
 .vp-doc td:first-child code {
   color: var(--vp-c-text-1);
@@ -409,7 +460,7 @@ kbd:not(.DocSearch-Button-Key),
 }
 
 html.dark .vp-doc img {
-  box-shadow: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
 }
 
 /* --- Custom Admonitions / Callouts --------------------------------------- */
@@ -432,12 +483,12 @@ html.dark .vp-doc img {
 }
 
 html.dark .vp-doc .custom-block.tip {
-  border-color: rgba(129, 178, 154, 0.28);
-  background: rgba(129, 178, 154, 0.08);
+  border-color: rgba(79, 209, 197, 0.28);
+  background: rgba(79, 209, 197, 0.075);
 }
 
 html.dark .vp-doc .custom-block.tip .custom-block-title {
-  color: #81b29a;
+  color: #4fd1c5;
 }
 
 .vp-doc .custom-block.warning {
@@ -446,12 +497,12 @@ html.dark .vp-doc .custom-block.tip .custom-block-title {
 }
 
 html.dark .vp-doc .custom-block.warning {
-  border-color: rgba(219, 192, 116, 0.28);
-  background: rgba(219, 192, 116, 0.08);
+  border-color: rgba(229, 185, 92, 0.28);
+  background: rgba(229, 185, 92, 0.075);
 }
 
 html.dark .vp-doc .custom-block.warning .custom-block-title {
-  color: #dbc074;
+  color: #e5b95c;
 }
 
 .vp-doc .custom-block.danger {
@@ -460,12 +511,12 @@ html.dark .vp-doc .custom-block.warning .custom-block-title {
 }
 
 html.dark .vp-doc .custom-block.danger {
-  border-color: rgba(201, 79, 109, 0.3);
-  background: rgba(201, 79, 109, 0.08);
+  border-color: rgba(240, 101, 120, 0.3);
+  background: rgba(240, 101, 120, 0.075);
 }
 
 html.dark .vp-doc .custom-block.danger .custom-block-title {
-  color: #c94f6d;
+  color: #f06578;
 }
 
 .vp-doc .custom-block-title {
@@ -476,6 +527,10 @@ html.dark .vp-doc .custom-block.danger .custom-block-title {
 }
 
 /* --- Right-hand Outline (TOC "On this page") ------------------------------ */
+
+.VPDocAsideOutline .content {
+  border-left-color: var(--vp-c-gutter) !important;
+}
 
 .VPDocOutlineItem .outline-link {
   font-size: 12.5px;
@@ -745,4 +800,28 @@ html.dark .vp-doc .custom-block.danger .custom-block-title {
 
 .linear-callout-content strong {
   color: var(--vp-c-text-1);
+}
+
+/* --- Dark Mode Machined Panel Highlights & Recessed Wells ---------------- */
+
+html.dark .linear-section-card,
+html.dark .linear-callout,
+html.dark .VPDocFooter .pager-link {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+html.dark .linear-section-card:hover,
+html.dark .VPDocFooter .pager-link:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .vp-doc div[class*='language-'],
+html.dark .VPNavBarSearch .DocSearch-Button {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.04);
 }
